@@ -89,6 +89,15 @@ module.exports = {
 				"scale-in": "scaleIn 0.45s ease-out both",
 				float: "float 3.5s ease-in-out infinite",
 				"pulse-dot": "pulseDot 2s ease-in-out infinite",
+				// Immersive design additions
+				marquee: "marquee 28s linear infinite",
+				"marquee-slow": "marquee 45s linear infinite",
+				"word-reveal": "wordReveal 0.65s cubic-bezier(0.22,1,0.36,1) both",
+				"ticker-in": "tickerIn 0.45s cubic-bezier(0.22,1,0.36,1) both",
+				"ticker-out": "tickerOut 0.35s ease-in both",
+				"spin-slow": "spin 8s linear infinite",
+				"bento-in": "bentoIn 0.7s cubic-bezier(0.22,1,0.36,1) both",
+				"gradient-shift": "gradientShift 6s ease infinite",
 			},
 
 			keyframes: {
@@ -119,6 +128,31 @@ module.exports = {
 				pulseDot: {
 					"0%, 100%": { opacity: "1", transform: "scale(1)" },
 					"50%": { opacity: "0.4", transform: "scale(0.85)" },
+				},
+				// Immersive design keyframes
+				marquee: {
+					"0%": { transform: "translateX(0)" },
+					"100%": { transform: "translateX(-50%)" },
+				},
+				wordReveal: {
+					"0%": { opacity: "0", transform: "translateY(110%) skewY(4deg)" },
+					"100%": { opacity: "1", transform: "translateY(0) skewY(0deg)" },
+				},
+				tickerIn: {
+					"0%": { opacity: "0", transform: "translateY(24px)" },
+					"100%": { opacity: "1", transform: "translateY(0)" },
+				},
+				tickerOut: {
+					"0%": { opacity: "1", transform: "translateY(0)" },
+					"100%": { opacity: "0", transform: "translateY(-24px)" },
+				},
+				bentoIn: {
+					"0%": { opacity: "0", transform: "scale(0.94) translateY(16px)" },
+					"100%": { opacity: "1", transform: "scale(1) translateY(0)" },
+				},
+				gradientShift: {
+					"0%, 100%": { backgroundPosition: "0% 50%" },
+					"50%": { backgroundPosition: "100% 50%" },
 				},
 			},
 
