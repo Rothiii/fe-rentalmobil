@@ -12,14 +12,17 @@ const Services = () => {
 			<div className="container-main">
 				{/* Section header */}
 				<AnimateIn animation="fade-up" className="text-center mb-14">
-					<p className="section-label" aria-hidden="true">Layanan Kami</p>
+					<p className="section-label" aria-hidden="true">
+						Layanan Kami
+					</p>
 					<span className="blue-rule-center" aria-hidden="true" />
 					<h2 id="services-heading" className="text-headline mb-5">
 						Satu Platform,
 						<br className="hidden sm:block" /> Semua Kebutuhan Transportasi
 					</h2>
 					<p className="text-body-lg max-w-xl mx-auto">
-						Dari antar-jemput harian hingga pengiriman barang — pilih sesuai kebutuhan, kami siap berangkat.
+						Dari antar-jemput harian hingga pengiriman barang — pilih sesuai
+						kebutuhan, kami siap berangkat.
 					</p>
 				</AnimateIn>
 
@@ -63,7 +66,9 @@ const Services = () => {
 									</div>
 
 									{/* Name */}
-									<h3 className={`text-lg font-bold mb-2 ${service.isPopular ? "text-blue-700" : "text-ink-900"}`}>
+									<h3
+										className={`text-lg font-bold mb-2 ${service.isPopular ? "text-blue-700" : "text-ink-900"}`}
+									>
 										{service.name}
 									</h3>
 									<p className="text-sm text-ink-500 leading-relaxed mb-5 flex-1">
@@ -71,10 +76,19 @@ const Services = () => {
 									</p>
 
 									{/* Features */}
-									<ul className="space-y-2 mb-6" aria-label={`Fitur ${service.name}`}>
+									<ul
+										className="space-y-2 mb-6"
+										aria-label={`Fitur ${service.name}`}
+									>
 										{service.details.map((detail) => (
-											<li key={detail} className="flex items-start gap-2.5 text-sm text-ink-500">
-												<span className={`font-bold mt-0.5 shrink-0 ${service.isPopular ? "text-blue-500" : "text-blue-400"}`} aria-hidden="true">
+											<li
+												key={detail}
+												className="flex items-start gap-2.5 text-sm text-ink-500"
+											>
+												<span
+													className={`font-bold mt-0.5 shrink-0 ${service.isPopular ? "text-blue-500" : "text-blue-400"}`}
+													aria-hidden="true"
+												>
 													✓
 												</span>
 												{detail}
@@ -83,11 +97,15 @@ const Services = () => {
 									</ul>
 
 									{/* Price */}
-									<div className={`pt-4 mb-5 border-t ${service.isPopular ? "border-blue-100" : "border-slate-100"}`}>
+									<div
+										className={`pt-4 mb-5 border-t ${service.isPopular ? "border-blue-100" : "border-slate-100"}`}
+									>
 										<p className="text-xs font-semibold uppercase tracking-wider mb-1 text-ink-400">
 											Mulai dari
 										</p>
-										<p className={`text-xl font-bold ${service.isPopular ? "text-blue-700" : "text-ink-900"}`}>
+										<p
+											className={`text-xl font-bold ${service.isPopular ? "text-blue-700" : "text-ink-900"}`}
+										>
 											{service.priceLabel}
 										</p>
 									</div>
@@ -97,7 +115,11 @@ const Services = () => {
 										href={buildWhatsAppUrl(service.waMessage)}
 										target="_blank"
 										rel="noopener noreferrer"
-										className={service.isPopular ? "btn-blue w-full" : "btn-outline w-full"}
+										className={
+											service.isPopular
+												? "btn-blue w-full"
+												: "btn-outline w-full"
+										}
 										aria-label={`Pesan layanan ${service.name}`}
 									>
 										Pesan Sekarang
@@ -110,7 +132,10 @@ const Services = () => {
 
 				<p className="text-center text-caption mt-10">
 					Butuh layanan khusus atau rombongan besar?{" "}
-					<a href="#contact" className="text-blue-600 font-semibold hover:underline">
+					<a
+						href="#contact"
+						className="text-blue-600 font-semibold hover:underline"
+					>
 						Hubungi kami langsung.
 					</a>
 				</p>

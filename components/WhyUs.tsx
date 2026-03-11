@@ -36,7 +36,8 @@ const REASONS = [
 ] as const;
 
 const WhyUs = () => {
-	const waMsg = "Halo, saya ingin mengetahui lebih lanjut tentang layanan Anda.";
+	const waMsg =
+		"Halo, saya ingin mengetahui lebih lanjut tentang layanan Anda.";
 	return (
 		<section
 			id="kenapa-kami"
@@ -45,16 +46,19 @@ const WhyUs = () => {
 		>
 			<div className="container-main">
 				<div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16 items-start">
-
 					{/* Left: Sticky header */}
 					<AnimateIn animation="slide-left" className="lg:sticky lg:top-24">
-						<p className="section-label mb-2" aria-hidden="true">Mengapa Kami?</p>
+						<p className="section-label mb-2" aria-hidden="true">
+							Mengapa Kami?
+						</p>
 						<span className="blue-rule" aria-hidden="true" />
 						<h2 id="whyus-heading" className="text-headline mb-5">
-							Standar Perjalanan<br className="hidden sm:block" /> yang Tidak Kami Kompromikan
+							Standar Perjalanan
+							<br className="hidden sm:block" /> yang Tidak Kami Kompromikan
 						</h2>
 						<p className="text-body-lg mb-8">
-							Kepercayaan Anda adalah fondasi kami. Enam komitmen ini hadir di setiap perjalanan — tanpa pengecualian.
+							Kepercayaan Anda adalah fondasi kami. Enam komitmen ini hadir di
+							setiap perjalanan — tanpa pengecualian.
 						</p>
 						<a
 							href={buildWhatsAppUrl(waMsg)}
@@ -73,11 +77,7 @@ const WhyUs = () => {
 						aria-label="Alasan memilih kami"
 					>
 						{REASONS.map((r, i) => (
-							<AnimateIn
-								key={r.title}
-								animation="fade-up"
-								delay={i * 70}
-							>
+							<AnimateIn key={r.title} animation="fade-up" delay={i * 70}>
 								<div
 									role="listitem"
 									className="group rounded-2xl p-5 border border-slate-100 bg-white shadow-card
@@ -90,8 +90,12 @@ const WhyUs = () => {
 									>
 										{r.icon}
 									</div>
-									<h3 className="text-ink-900 font-bold text-base mb-1.5">{r.title}</h3>
-									<p className="text-ink-500 text-sm leading-relaxed">{r.desc}</p>
+									<h3 className="text-ink-900 font-bold text-base mb-1.5">
+										{r.title}
+									</h3>
+									<p className="text-ink-500 text-sm leading-relaxed">
+										{r.desc}
+									</p>
 								</div>
 							</AnimateIn>
 						))}
