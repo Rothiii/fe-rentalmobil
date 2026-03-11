@@ -1,17 +1,17 @@
-import Why from "@/components/Why";
-import Features from "@/components/Features";
-import Guide from "@/components/Guide";
 import Hero from "@/components/Hero";
-import GetApp from "@/components/GetApp";
+import Services from "@/components/Services";
+import Routes from "@/components/Routes";
+import WhyUs from "@/components/WhyUs";
+import HowToOrder from "@/components/HowToOrder";
 
 export default function Home() {
 	return (
 		<>
 			<Hero />
-			<Why />
-			<Features />
-			<Guide />
-			<GetApp />
+			<Services />
+			<Routes />
+			<WhyUs />
+			<HowToOrder />
 		</>
 	);
 }

@@ -2,28 +2,27 @@
  * Brand configuration — semua nilai dibaca dari environment variables.
  * Untuk mengganti branding, edit file .env.local (jangan commit ke git).
  * Lihat .env.example untuk daftar variabel yang tersedia.
+ *
+ * PENTING: gunakan dot-notation langsung (bukan bracket/variable key) agar
+ * Next.js bisa mengganti nilai NEXT_PUBLIC_* saat build untuk client bundle.
  */
 
-function env(key: string, fallback: string): string {
-	return process.env[key] || fallback;
-}
-
 export const BRAND = {
-	name: env("NEXT_PUBLIC_BRAND_NAME", "Nama Brand"),
-	tagline: env(
-		"NEXT_PUBLIC_BRAND_TAGLINE",
+	name: process.env.NEXT_PUBLIC_BRAND_NAME ?? "Nama Brand",
+	tagline:
+		process.env.NEXT_PUBLIC_BRAND_TAGLINE ??
 		"Layanan transportasi cepat, nyaman, dan terpercaya.",
-	),
-	whatsapp: env("NEXT_PUBLIC_BRAND_WHATSAPP", "628xxxxxxxxxx"),
-	phone: env("NEXT_PUBLIC_BRAND_PHONE", "08x-xxxx-xxxx"),
-	email: env("NEXT_PUBLIC_BRAND_EMAIL", "email@namabrand.com"),
-	logo: env("NEXT_PUBLIC_BRAND_LOGO", "/hilink-logo.svg"),
-	startingPrice: env("NEXT_PUBLIC_BRAND_STARTING_PRICE", "Rp.100.000,00"),
-	servingAreas: env(
-		"NEXT_PUBLIC_BRAND_SERVING_AREAS",
-		"Kota A,Kota B,Kota C,Dan Sekitarnya",
+	whatsapp: process.env.NEXT_PUBLIC_BRAND_WHATSAPP ?? "628xxxxxxxxxx",
+	phone: process.env.NEXT_PUBLIC_BRAND_PHONE ?? "08x-xxxx-xxxx",
+	email: process.env.NEXT_PUBLIC_BRAND_EMAIL ?? "email@namabrand.com",
+	logo: process.env.NEXT_PUBLIC_BRAND_LOGO ?? "/hilink-logo.svg",
+	startingPrice:
+		process.env.NEXT_PUBLIC_BRAND_STARTING_PRICE ?? "Rp.100.000,00",
+	servingAreas: (
+		process.env.NEXT_PUBLIC_BRAND_SERVING_AREAS ??
+		"Kota A,Kota B,Kota C,Dan Sekitarnya"
 	).split(","),
-	yearFounded: env("NEXT_PUBLIC_BRAND_YEAR_FOUNDED", "2024"),
+	yearFounded: process.env.NEXT_PUBLIC_BRAND_YEAR_FOUNDED ?? "2024",
 } as const;
 
 /**
