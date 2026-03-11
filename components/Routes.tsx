@@ -108,9 +108,16 @@ export default function Routes() {
 									className="w-full px-4 py-3 rounded-xl border border-white/15 bg-white/8 text-white text-base placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-150 appearance-none cursor-pointer"
 									style={{ colorScheme: "dark" }}
 								>
-									<option value="" style={{ background: "#090f1f" }}>Pilih kota asal…</option>
+									<option value="" style={{ background: "#090f1f" }}>
+										Pilih kota asal…
+									</option>
 									{CITIES.map((c) => (
-										<option key={c} value={c} disabled={c === to} style={{ background: "#090f1f" }}>
+										<option
+											key={c}
+											value={c}
+											disabled={c === to}
+											style={{ background: "#090f1f" }}
+										>
 											{c}
 										</option>
 									))}
@@ -157,9 +164,16 @@ export default function Routes() {
 									className="w-full px-4 py-3 rounded-xl border border-white/15 bg-white/8 text-white text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-150 appearance-none cursor-pointer"
 									style={{ colorScheme: "dark" }}
 								>
-									<option value="" style={{ background: "#090f1f" }}>Pilih kota tujuan…</option>
+									<option value="" style={{ background: "#090f1f" }}>
+										Pilih kota tujuan…
+									</option>
 									{CITIES.map((c) => (
-										<option key={c} value={c} disabled={c === from} style={{ background: "#090f1f" }}>
+										<option
+											key={c}
+											value={c}
+											disabled={c === from}
+											style={{ background: "#090f1f" }}
+										>
 											{c}
 										</option>
 									))}
@@ -174,23 +188,46 @@ export default function Routes() {
 						{!from && !to && (
 							<div className="text-center py-4">
 								<div className="w-16 h-16 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center mx-auto mb-4">
-									<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+									<svg
+										width="28"
+										height="28"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#60a5fa"
+										strokeWidth="1.5"
+										strokeLinecap="round"
+										aria-hidden="true"
+									>
 										<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
 									</svg>
 								</div>
-								<p className="text-sm text-white/40 font-medium">Pilih kota asal dan tujuan</p>
-								<p className="text-xs text-white/25 mt-1">Estimasi akan muncul di sini</p>
+								<p className="text-sm text-white/40 font-medium">
+									Pilih kota asal dan tujuan
+								</p>
+								<p className="text-xs text-white/25 mt-1">
+									Estimasi akan muncul di sini
+								</p>
 							</div>
 						)}
 
 						{/* No route found */}
 						{showNoRoute && (
-							<div className="rounded-2xl border border-blue-500/20 bg-blue-600/10 p-5 text-center" role="alert" aria-live="polite">
+							<div
+								className="rounded-2xl border border-blue-500/20 bg-blue-600/10 p-5 text-center"
+								role="alert"
+								aria-live="polite"
+							>
 								<p className="text-sm text-white/70 mb-4">
-									Rute <strong className="text-white">{from} → {to}</strong> belum tersedia. Hubungi kami untuk informasi lebih lanjut.
+									Rute{" "}
+									<strong className="text-white">
+										{from} → {to}
+									</strong>{" "}
+									belum tersedia. Hubungi kami untuk informasi lebih lanjut.
 								</p>
 								<a
-									href={buildWhatsAppUrl(`Halo, saya ingin tanya rute dari ${from} ke ${to}. Apakah tersedia?`)}
+									href={buildWhatsAppUrl(
+										`Halo, saya ingin tanya rute dari ${from} ke ${to}. Apakah tersedia?`,
+									)}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="btn-blue-sm mx-auto"
@@ -202,11 +239,24 @@ export default function Routes() {
 
 						{/* Route result */}
 						{route && (
-							<div aria-live="polite" aria-label="Detail estimasi rute" className="animate-scale-in">
+							<div
+								aria-live="polite"
+								aria-label="Detail estimasi rute"
+								className="animate-scale-in"
+							>
 								{/* Route header */}
 								<div className="flex items-center justify-center gap-3 mb-5 px-4 py-3 rounded-2xl bg-blue-600/15 border border-blue-500/25">
 									<span className="font-bold text-white">{from}</span>
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+									<svg
+										width="20"
+										height="20"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#60a5fa"
+										strokeWidth="2.5"
+										strokeLinecap="round"
+										aria-hidden="true"
+									>
 										<path d="M5 12h14M12 5l7 7-7 7" />
 									</svg>
 									<span className="font-bold text-white">{to}</span>
@@ -215,33 +265,60 @@ export default function Routes() {
 								{/* Info grid */}
 								<div className="grid grid-cols-2 gap-3 mb-4">
 									<div className="rounded-xl p-4 text-center bg-white/5 border border-white/8">
-										<p className="text-xs text-white/40 uppercase tracking-wide mb-1 font-semibold">Jarak</p>
-										<p className="text-xl font-bold text-white">{route.distanceKm} <span className="text-sm font-semibold text-white/40">km</span></p>
+										<p className="text-xs text-white/40 uppercase tracking-wide mb-1 font-semibold">
+											Jarak
+										</p>
+										<p className="text-xl font-bold text-white">
+											{route.distanceKm}{" "}
+											<span className="text-sm font-semibold text-white/40">
+												km
+											</span>
+										</p>
 									</div>
 									<div className="rounded-xl p-4 text-center bg-white/5 border border-white/8">
-										<p className="text-xs text-white/40 uppercase tracking-wide mb-1 font-semibold">Estimasi</p>
-										<p className="text-xl font-bold text-white">{formatDuration(route.durationMin)}</p>
+										<p className="text-xs text-white/40 uppercase tracking-wide mb-1 font-semibold">
+											Estimasi
+										</p>
+										<p className="text-xl font-bold text-white">
+											{formatDuration(route.durationMin)}
+										</p>
 									</div>
 								</div>
 
 								<div className="grid grid-cols-2 gap-3 mb-5">
 									<div className="rounded-xl p-4 text-center bg-blue-600/20 border border-blue-500/25">
-										<p className="text-xs font-bold text-blue-400 uppercase tracking-tight mb-1">Per Kursi</p>
-										<p className="text-lg font-bold text-blue-300">{formatPrice(route.pricePerSeat)}</p>
+										<p className="text-xs font-bold text-blue-400 uppercase tracking-tight mb-1">
+											Per Kursi
+										</p>
+										<p className="text-lg font-bold text-blue-300">
+											{formatPrice(route.pricePerSeat)}
+										</p>
 										<p className="text-xs text-white/30 mt-0.5">per orang</p>
 									</div>
 									<div className="rounded-xl p-4 text-center bg-white/5 border border-white/8">
-										<p className="text-xs font-bold text-white/50 uppercase tracking-tight mb-1">Carter</p>
-										<p className="text-lg font-bold text-white">{formatPrice(route.pricePerCar)}</p>
+										<p className="text-xs font-bold text-white/50 uppercase tracking-tight mb-1">
+											Carter
+										</p>
+										<p className="text-lg font-bold text-white">
+											{formatPrice(route.pricePerCar)}
+										</p>
 										<p className="text-xs text-white/30 mt-0.5">per mobil</p>
 									</div>
 								</div>
 
 								<div className="grid grid-cols-2 gap-3">
-									<button onClick={() => handleBook("travel")} className="btn-outline" aria-label={`Pesan kursi dari ${from} ke ${to}`}>
+									<button
+										onClick={() => handleBook("travel")}
+										className="btn-outline"
+										aria-label={`Pesan kursi dari ${from} ke ${to}`}
+									>
 										Pesan Kursi
 									</button>
-									<button onClick={() => handleBook("carter")} className="btn-blue" aria-label={`Pesan carter dari ${from} ke ${to}`}>
+									<button
+										onClick={() => handleBook("carter")}
+										className="btn-blue"
+										aria-label={`Pesan carter dari ${from} ke ${to}`}
+									>
 										Pesan Carter
 									</button>
 								</div>

@@ -33,10 +33,7 @@ export default function Services() {
 					<span className="section-label" aria-hidden="true">
 						Layanan Kami
 					</span>
-					<h2
-						id="services-heading"
-						className="text-headline"
-					>
+					<h2 id="services-heading" className="text-headline">
 						Solusi Transportasi,{" "}
 						<span className="text-blue-600">Satu Platform</span>
 					</h2>
@@ -192,13 +189,37 @@ export default function Services() {
 								<div className="shrink-0">
 									{i === activeIdx ? (
 										<div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
-											<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-												<path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+											<svg
+												width="12"
+												height="12"
+												viewBox="0 0 12 12"
+												fill="none"
+												aria-hidden="true"
+											>
+												<path
+													d="M2.5 6h7M6.5 3l3 3-3 3"
+													stroke="#2563EB"
+													strokeWidth="1.5"
+													strokeLinecap="round"
+													strokeLinejoin="round"
+												/>
 											</svg>
 										</div>
 									) : (
-										<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-											<path d="M6 4l4 4-4 4" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+										<svg
+											width="16"
+											height="16"
+											viewBox="0 0 16 16"
+											fill="none"
+											aria-hidden="true"
+										>
+											<path
+												d="M6 4l4 4-4 4"
+												stroke="#CBD5E1"
+												strokeWidth="1.5"
+												strokeLinecap="round"
+												strokeLinejoin="round"
+											/>
 										</svg>
 									)}
 								</div>
