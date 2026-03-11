@@ -63,7 +63,7 @@ export default function WhyUs() {
 		>
 			<div className="container-main">
 				{/* Header */}
-				<AnimateIn animation="fade-up" className="text-center mb-14">
+				<AnimateIn animation="fade-up" className="text-center mb-10 sm:mb-14">
 					<span className="section-label" aria-hidden="true">
 						Mengapa Kami?
 					</span>
@@ -139,7 +139,7 @@ export default function WhyUs() {
 				</div>
 
 				{/* CTA */}
-				<AnimateIn animation="fade-up" delay={300} className="text-center mt-14">
+				<AnimateIn animation="fade-up" delay={300} className="text-center mt-10 sm:mt-14">
 					<a
 						href={buildWhatsAppUrl(waMsg)}
 						target="_blank"

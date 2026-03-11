@@ -17,9 +17,7 @@ const MARQUEE = [...ITEMS, ...ITEMS];
 export default function MarqueeStrip() {
 	return (
 		<div className="bg-blue-600 py-3.5 overflow-hidden" aria-hidden="true">
-			<div
-				className="flex animate-marquee whitespace-nowrap"
-			>
+			<div className="flex animate-marquee whitespace-nowrap">
 				{MARQUEE.map((item, i) => (
 					<span
 						key={i}

@@ -38,7 +38,7 @@ export default function HowToOrder() {
 			aria-labelledby="howtoorder-heading"
 		>
 			{/* Section heading above the panels */}
-			<div className="bg-slate-50 pt-20 lg:pt-28 pb-16 text-center">
+			<div className="bg-slate-50 pt-14 sm:pt-20 lg:pt-28 pb-10 sm:pb-16 text-center">
 				<AnimateIn animation="fade-up">
 					<span className="section-label" aria-hidden="true">
 						Cara Pesan
@@ -67,7 +67,7 @@ export default function HowToOrder() {
 						>
 							{/* Giant decorative step number */}
 							<div
-								className={`absolute inset-y-0 pointer-events-none select-none flex items-center font-black leading-none ${step.deco} ${
+								className={`absolute inset-y-0 pointer-events-none select-none hidden sm:flex items-center font-black leading-none ${step.deco} ${
 									idx % 2 === 0 ? "right-0 pr-6" : "left-0 pl-6"
 								}`}
 								style={{ fontSize: "clamp(8rem, 22vw, 18rem)" }}
@@ -78,7 +78,7 @@ export default function HowToOrder() {
 
 							{/* Content */}
 							<div
-								className={`container-main relative z-10 py-16 sm:py-20 flex flex-col ${
+								className={`container-main relative z-10 py-12 sm:py-16 lg:py-20 flex flex-col ${
 									idx % 2 === 0
 										? "items-start sm:items-start"
 										: "items-start sm:items-end text-left sm:text-right"

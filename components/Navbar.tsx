@@ -73,7 +73,7 @@ const Navbar = () => {
 								{BRAND.name.charAt(0)}
 							</span>
 						</span>
-						<span className="font-bold text-base hidden xs:block text-white">
+						<span className="font-bold text-base text-white">
 							{BRAND.name}
 						</span>
 					</Link>

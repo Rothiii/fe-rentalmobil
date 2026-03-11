@@ -54,7 +54,7 @@ export default function Routes() {
 
 			<div className="container-main relative z-10">
 				{/* Header */}
-				<div className="text-center mb-14">
+				<div className="text-center mb-10 sm:mb-14">
 					<span
 						className="inline-block text-xs font-bold uppercase tracking-[0.15em] text-blue-400 mb-3"
 						aria-hidden="true"
@@ -169,7 +169,7 @@ export default function Routes() {
 					</div>
 
 					{/* RIGHT: Result */}
-					<div className="glass-dark rounded-3xl p-6 sm:p-8 min-h-[300px] flex flex-col justify-center">
+					<div className="glass-dark rounded-3xl p-6 sm:p-8 min-h-[180px] sm:min-h-[300px] flex flex-col justify-center">
 						{/* Idle */}
 						{!from && !to && (
 							<div className="text-center py-4">

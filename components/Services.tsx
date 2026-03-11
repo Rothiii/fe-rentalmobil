@@ -29,7 +29,7 @@ export default function Services() {
 		>
 			<div className="container-main">
 				{/* Header */}
-				<div className="text-center mb-14">
+				<div className="text-center mb-10 sm:mb-14">
 					<span className="section-label" aria-hidden="true">
 						Layanan Kami
 					</span>

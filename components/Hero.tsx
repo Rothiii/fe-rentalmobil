@@ -75,13 +75,13 @@ export default function Hero() {
 				aria-hidden="true"
 			/>
 
-			<div className="container-main relative z-10 pt-28 pb-16 lg:pb-24">
-				<div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+			<div className="container-main relative z-10 pt-20 sm:pt-28 pb-12 sm:pb-16 lg:pb-24">
+				<div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 sm:gap-12 lg:gap-16 items-center">
 					{/* ── LEFT: Text content ── */}
 					<div>
 						{/* Eyebrow badge */}
 						<div
-							className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-600/10 text-blue-400 text-sm font-semibold mb-8 animate-fade-in"
+							className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-600/10 text-blue-400 text-sm font-semibold mb-5 sm:mb-8 animate-fade-in"
 						>
 							<span
 								className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse-dot"
@@ -93,7 +93,7 @@ export default function Hero() {
 						{/* Headline with word-reveal animation */}
 						<h1
 							id="hero-heading"
-							className="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight text-white mb-6"
+							className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-white mb-5 sm:mb-6"
 						>
 							<span className="block overflow-hidden">
 								<span
@@ -133,7 +133,7 @@ export default function Hero() {
 						</h1>
 
 						<p
-							className="text-white/60 text-lg leading-relaxed mb-10 max-w-lg animate-fade-in-up"
+							className="text-white/60 text-base sm:text-lg leading-relaxed mb-7 sm:mb-10 max-w-lg animate-fade-in-up"
 							style={{ animationDelay: "480ms" }}
 						>
 							{BRAND.tagline} Armada terawat, pengemudi berpengalaman, harga
@@ -142,7 +142,7 @@ export default function Hero() {
 
 						{/* CTA buttons */}
 						<div
-							className="flex flex-col sm:flex-row gap-3 mb-12 animate-fade-in-up"
+							className="flex flex-col sm:flex-row gap-3 mb-8 sm:mb-12 animate-fade-in-up"
 							style={{ animationDelay: "560ms" }}
 						>
 							<a
@@ -167,7 +167,7 @@ export default function Hero() {
 
 						{/* Stats bar */}
 						<dl
-							className="grid grid-cols-2 sm:grid-cols-4 gap-6 animate-fade-in"
+							className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 animate-fade-in"
 							style={{ animationDelay: "640ms" }}
 						>
 							{STATS.map((s) => (
