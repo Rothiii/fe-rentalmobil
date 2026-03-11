@@ -1,22 +1,18 @@
 /* ============================================================
-   GLOBAL STYLES — Elegant Gold & White Design System
-   Palette: Cream white + Deep gold + Dark ink
-   Principles: Jacob's Law · Hick's Law · WCAG AA
+   GLOBAL STYLES — Blue Modern Design System
+   Palette: White / Slate + Blue accent (not dominant)
+   Principles: Jacob's Law · Hick's Law · WCAG AA · Motion
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Playfair+Display:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── BASE RESET ─────────────────────────────────────────── */
+/* ─── BASE ───────────────────────────────────────────────── */
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html {
     scroll-behavior: smooth;
@@ -26,8 +22,8 @@
 
   body {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
-    background-color: #FEFEFE;
-    color: #1A1A2E;
+    background-color: #ffffff;
+    color: #0F172A;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -36,226 +32,158 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.2;
-    color: #1A1A2E;
+    color: #0F172A;
   }
 
   a { color: inherit; text-decoration: none; }
   button { cursor: pointer; border: none; background: none; font-family: inherit; }
   img { display: block; max-width: 100%; }
   ul, ol { list-style: none; }
-
   :target { scroll-margin-top: 84px; }
 }
 
-/* ─── LAYOUT UTILITIES ───────────────────────────────────── */
+/* ─── UTILITIES ──────────────────────────────────────────── */
 @layer utilities {
 
+  /* Layout */
   .container-main {
     @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
   }
+  .section-py { @apply py-20 lg:py-28; }
 
-  .section-py {
-    @apply py-20 lg:py-28;
-  }
+  /* Accent divider */
+  .blue-rule        { @apply block w-12 h-[3px] rounded-full bg-blue-600 mb-5; }
+  .blue-rule-center { @apply block w-12 h-[3px] rounded-full bg-blue-600 mx-auto mb-5; }
 
-  /* ─── GOLD ACCENT DIVIDER ──────────────────────────────── */
-  .gold-rule {
-    @apply block w-16 h-1 rounded-full bg-gold-stripe mx-auto mb-5;
-  }
-  .gold-rule-left {
-    @apply block w-16 h-1 rounded-full bg-gold-stripe mb-5;
-  }
-
-  /* ─── TYPOGRAPHY SCALE ─────────────────────────────────── */
-  /*
-   * display  → hero H1, Playfair Display, 48–72px
-   * headline → section H2, Playfair Display, 32–42px
-   * title    → card H3, Inter semibold, 20–24px
-   * body-lg  → intro paragraphs, 18px
-   * body     → general text, 16px
-   * caption  → helper/meta text, 14px
-   * label    → eyebrow/tag, 11px uppercase tracked
-   */
-
+  /* ─── TYPOGRAPHY ──────────────────────────────────────── */
   .text-display {
-    @apply font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-ink-900;
+    @apply text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-tight tracking-tight text-ink-900;
   }
-
   .text-headline {
-    @apply font-display text-3xl sm:text-[2.5rem] font-bold leading-tight tracking-tight text-ink-900;
+    @apply text-3xl sm:text-[2.5rem] font-bold leading-tight tracking-tight text-ink-900;
   }
-
   .text-title {
     @apply text-xl sm:text-2xl font-semibold leading-snug text-ink-900;
   }
+  .text-body-lg { @apply text-md  text-ink-500 leading-relaxed; }
+  .text-body    { @apply text-base text-ink-500 leading-relaxed; }
+  .text-caption { @apply text-sm  text-ink-400; }
+  .text-label   { @apply text-[11px] font-semibold uppercase tracking-[0.15em]; }
 
-  .text-body-lg {
-    @apply text-md text-ink-500 leading-relaxed;
-  }
+  /* Section eyebrow */
+  .section-label { @apply text-label text-blue-600 mb-2; }
 
-  .text-body {
-    @apply text-base text-ink-500 leading-relaxed;
-  }
-
-  .text-caption {
-    @apply text-sm text-ink-400;
-  }
-
-  .text-label {
-    @apply text-[11px] font-semibold uppercase tracking-[0.15em];
-  }
-
-  /* ─── SECTION EYEBROW ──────────────────────────────────── */
-  .section-label {
-    @apply text-label text-gold-700 mb-2;
-  }
-
-  /* ─── BUTTONS ──────────────────────────────────────────── */
+  /* ─── BUTTONS ─────────────────────────────────────────── */
   /*
-   * Accessibility contrast:
-   *   btn-gold:      ink-900 (#1A1A2E) on gold-400 (#F5C842)     → 12:1 ✅ AAA
-   *   btn-outline:   ink-900 on white, gold border               → 18:1 ✅ AAA
-   *   btn-dark:      white on ink-900                            → 18:1 ✅ AAA
-   *   btn-ghost:     ink-700 on cream                            → 12:1 ✅ AAA
-   *
-   * Size targets (WCAG 2.5.5 / Nielsen): min 44px touch target
+   * Contrast:
+   *   btn-blue:    white on blue-600  → 5.9:1 ✅ AA
+   *   btn-outline: blue-700 on white  → 8.0:1 ✅ AAA
+   *   btn-dark:    white on ink-900   → 19:1  ✅ AAA
    */
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 font-semibold rounded-2xl
+    @apply inline-flex items-center justify-center gap-2.5 font-semibold rounded-xl
            transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
            whitespace-nowrap select-none;
   }
+  .btn-sm { @apply btn text-sm   px-5 py-2.5 min-h-[40px]; }
+  .btn-md { @apply btn text-base px-7 py-3.5 min-h-[48px]; }
+  .btn-lg { @apply btn text-md   px-9 py-4   min-h-[56px]; }
 
-  /* Sizes */
-  .btn-sm { @apply btn text-sm  px-5  py-2.5 min-h-[40px]; }
-  .btn-md { @apply btn text-base px-7  py-3.5 min-h-[48px]; }
-  .btn-lg { @apply btn text-md  px-9  py-4   min-h-[56px]; }
-
-  /* Gold — primary action: high contrast ink on gold */
-  .btn-gold-sm {
-    @apply btn-sm bg-gold-400 text-ink-900 shadow-btn
-           hover:bg-gold-300 hover:shadow-btn-hover active:bg-gold-500 active:shadow-sm
-           focus:ring-gold-600;
+  /* Blue — primary action */
+  .btn-blue-sm {
+    @apply btn-sm bg-blue-600 text-white shadow-btn
+           hover:bg-blue-700 hover:shadow-btn-hover active:bg-blue-800 focus:ring-blue-500;
   }
-  .btn-gold {
-    @apply btn-md bg-gold-400 text-ink-900 shadow-btn
-           hover:bg-gold-300 hover:shadow-btn-hover active:bg-gold-500 active:shadow-sm
-           focus:ring-gold-600;
+  .btn-blue {
+    @apply btn-md bg-blue-600 text-white shadow-btn
+           hover:bg-blue-700 hover:shadow-btn-hover active:bg-blue-800 focus:ring-blue-500;
   }
-  .btn-gold-lg {
-    @apply btn-lg bg-gold-400 text-ink-900 shadow-btn
-           hover:bg-gold-300 hover:shadow-btn-hover active:bg-gold-500 active:shadow-sm
-           focus:ring-gold-600;
+  .btn-blue-lg {
+    @apply btn-lg bg-blue-600 text-white shadow-btn
+           hover:bg-blue-700 hover:shadow-btn-hover active:bg-blue-800 focus:ring-blue-500;
   }
 
   /* Outline — secondary action */
   .btn-outline-sm {
-    @apply btn-sm bg-white text-ink-800 border-2 border-gold-400
-           hover:bg-gold-50 hover:border-gold-500 active:bg-gold-100
-           focus:ring-gold-600;
+    @apply btn-sm bg-white text-blue-700 border-2 border-blue-200
+           hover:bg-blue-50 hover:border-blue-400 active:bg-blue-100 focus:ring-blue-500;
   }
   .btn-outline {
-    @apply btn-md bg-white text-ink-800 border-2 border-gold-400
-           hover:bg-gold-50 hover:border-gold-500 active:bg-gold-100
-           focus:ring-gold-600;
+    @apply btn-md bg-white text-blue-700 border-2 border-blue-200
+           hover:bg-blue-50 hover:border-blue-400 active:bg-blue-100 focus:ring-blue-500;
   }
   .btn-outline-lg {
-    @apply btn-lg bg-white text-ink-800 border-2 border-gold-400
-           hover:bg-gold-50 hover:border-gold-500 active:bg-gold-100
-           focus:ring-gold-600;
+    @apply btn-lg bg-white text-blue-700 border-2 border-blue-200
+           hover:bg-blue-50 hover:border-blue-400 active:bg-blue-100 focus:ring-blue-500;
   }
 
-  /* Dark — for use on light/cream backgrounds */
-  .btn-dark-sm { @apply btn-sm bg-ink-900 text-white hover:bg-ink-700 focus:ring-ink-500; }
-  .btn-dark    { @apply btn-md bg-ink-900 text-white hover:bg-ink-700 focus:ring-ink-500; }
-  .btn-dark-lg { @apply btn-lg bg-ink-900 text-white hover:bg-ink-700 focus:ring-ink-500; }
+  /* Dark */
+  .btn-dark-sm { @apply btn-sm bg-ink-900 text-white hover:bg-ink-700 focus:ring-slate-500; }
+  .btn-dark    { @apply btn-md bg-ink-900 text-white hover:bg-ink-700 focus:ring-slate-500; }
+  .btn-dark-lg { @apply btn-lg bg-ink-900 text-white hover:bg-ink-700 focus:ring-slate-500; }
 
-  /* Ghost — low emphasis */
-  .btn-ghost { @apply btn-md bg-transparent text-ink-700 hover:bg-cream-200 focus:ring-gold-600; }
+  /* Ghost */
+  .btn-ghost { @apply btn-md bg-transparent text-ink-600 hover:bg-slate-100 focus:ring-blue-500; }
 
-  /* White — for dark section backgrounds */
-  .btn-white    { @apply btn-md bg-white text-ink-900 shadow-sm hover:bg-cream-100 focus:ring-gold-600; }
-  .btn-white-lg { @apply btn-lg bg-white text-ink-900 shadow-sm hover:bg-cream-100 focus:ring-gold-600; }
-
-  /* Backward compatibility aliases */
-  .btn-primary-sm { @apply btn-gold-sm; }
-  .btn-primary    { @apply btn-gold; }
-  .btn-primary-lg { @apply btn-gold-lg; }
+  /* Backward compat aliases */
+  .btn-gold-sm { @apply btn-blue-sm; }
+  .btn-gold    { @apply btn-blue; }
+  .btn-gold-lg { @apply btn-blue-lg; }
+  .btn-primary-sm { @apply btn-blue-sm; }
+  .btn-primary    { @apply btn-blue; }
+  .btn-primary-lg { @apply btn-blue-lg; }
   .btn-secondary-sm { @apply btn-outline-sm; }
   .btn-secondary    { @apply btn-outline; }
   .btn-secondary-lg { @apply btn-outline-lg; }
 
-  /* ─── CARDS ────────────────────────────────────────────── */
-  .card-flat {
-    @apply bg-white rounded-3xl border border-cream-400;
-  }
+  /* ─── CARDS ───────────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-3xl shadow-card border border-cream-400;
-  }
-  .card-raised {
-    @apply bg-white rounded-3xl shadow-card-hover border border-gold-200;
+    @apply bg-white rounded-2xl shadow-card border border-slate-100;
   }
   .card-interactive {
-    @apply card hover:shadow-card-hover hover:-translate-y-1 hover:border-gold-300
+    @apply card hover:shadow-card-hover hover:-translate-y-1 hover:border-blue-100
            transition-all duration-300 cursor-pointer;
   }
-  .card-dark {
-    @apply bg-ink-800 rounded-3xl border border-ink-700;
-  }
-  .card-gold {
-    @apply bg-gold-50 rounded-3xl border border-gold-200 shadow-xs;
-  }
+  .card-flat { @apply bg-white rounded-2xl border border-slate-200; }
+  .card-dark { @apply bg-ink-800 rounded-2xl border border-ink-700; }
 
-  /* ─── BADGES ────────────────────────────────────────────── */
+  /* ─── BADGES ──────────────────────────────────────────── */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
   }
-  .badge-gold    { @apply badge bg-gold-100 text-gold-800 border border-gold-300; }
-  .badge-ink     { @apply badge bg-ink-100  text-ink-700  border border-ink-200; }
-  .badge-cream   { @apply badge bg-cream-300 text-ink-800 border border-cream-400; }
+  .badge-blue  { @apply badge bg-blue-100 text-blue-700 border border-blue-200; }
+  .badge-slate { @apply badge bg-slate-100 text-slate-700 border border-slate-200; }
+  .badge-primary { @apply badge-blue; }
+  .badge-neutral { @apply badge-slate; }
 
-  /* Backward compat */
-  .badge-primary { @apply badge-gold; }
-  .badge-neutral { @apply badge-ink; }
-
-  /* ─── FORM CONTROLS ─────────────────────────────────────── */
+  /* ─── FORM CONTROLS ───────────────────────────────────── */
   .input {
-    @apply w-full px-5 py-3.5 rounded-2xl border border-cream-400 bg-white
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white
            text-ink-900 text-base placeholder:text-ink-400
-           focus:outline-none focus:ring-2 focus:ring-gold-600 focus:border-gold-500
-           transition-all duration-150 shadow-xs;
+           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-400
+           transition-all duration-150;
   }
+  .select { @apply input appearance-none cursor-pointer; }
 
-  .select {
-    @apply input appearance-none cursor-pointer;
-  }
-
-  /* ─── DIVIDER ────────────────────────────────────────────── */
-  .divider { @apply border-t border-cream-400; }
-  .divider-gold { @apply border-t border-gold-200; }
-
-  /* ─── FOCUS RING ─────────────────────────────────────────── */
+  /* ─── FOCUS RING ──────────────────────────────────────── */
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-gold-600 focus:ring-offset-2 rounded;
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded;
   }
 
-  /* ─── GLASS CARD (frosted on dark bg) ───────────────────── */
-  .glass {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl;
-  }
+  /* ─── DIVIDERS ────────────────────────────────────────── */
+  .divider      { @apply border-t border-slate-200; }
+  .divider-blue { @apply border-t border-blue-100; }
 
-  /* ─── GOLD SHIMMER STRIPE ────────────────────────────────── */
-  .stripe-gold {
-    @apply h-1 w-full bg-gold-stripe;
-  }
+  /* ─── ANIMATION DELAY HELPERS ─────────────────────────── */
+  .anim-delay-100 { animation-delay: 100ms; }
+  .anim-delay-200 { animation-delay: 200ms; }
+  .anim-delay-300 { animation-delay: 300ms; }
+  .anim-delay-400 { animation-delay: 400ms; }
+  .anim-delay-500 { animation-delay: 500ms; }
 }
 
 /* ─── SCROLLBAR ──────────────────────────────────────────── */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-/* ─── PLAYFAIR DISPLAY FONT FACE FALLBACK ─────────────────── */
-.font-display { font-family: "Playfair Display", Georgia, serif; }
-
 

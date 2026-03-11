@@ -12,73 +12,72 @@ const NAV_ITEMS = [
 ] as const;
 
 const Navbar = () => {
-	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [isScrolled, setIsScrolled] = useState(false);
+	const [menuOpen, setMenuOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
 
 	useEffect(() => {
-		const onScroll = () => setIsScrolled(window.scrollY > 8);
+		const onScroll = () => setScrolled(window.scrollY > 8);
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
 	useEffect(() => {
 		const onResize = () => {
-			if (window.innerWidth >= 1024) setIsMenuOpen(false);
+			if (window.innerWidth >= 1024) setMenuOpen(false);
 		};
 		window.addEventListener("resize", onResize);
 		return () => window.removeEventListener("resize", onResize);
 	}, []);
 
-	const closeMenu = () => setIsMenuOpen(false);
+	const close = () => setMenuOpen(false);
 
 	return (
 		<header
 			className={`fixed top-0 inset-x-0 z-50 bg-white transition-all duration-300 ${
-				isScrolled
-					? "shadow-navbar border-b border-cream-400"
+				scrolled
+					? "shadow-navbar border-b border-slate-100"
 					: "border-b border-transparent"
 			}`}
 			role="banner"
 		>
-			{/* Gold top stripe */}
-			<div className="stripe-gold" aria-hidden="true" />
+			{/* Blue top accent line */}
+			<div className="h-0.5 w-full bg-blue-stripe" aria-hidden="true" />
 
 			<div className="container-main">
 				<nav
-					className="flex items-center justify-between h-[68px]"
+					className="flex items-center justify-between h-[66px]"
 					role="navigation"
 					aria-label="Navigasi utama"
 				>
 					{/* ── Brand ── */}
 					<Link
 						href="#beranda"
-						onClick={closeMenu}
+						onClick={close}
 						className="flex items-center gap-2.5 focus-ring"
 						aria-label={`${BRAND.name} — Kembali ke beranda`}
 					>
-						{/* Gold diamond mark */}
 						<span
-							className="w-8 h-8 rounded-lg bg-gold-400 flex items-center justify-center shadow-xs shrink-0"
+							className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-xs shrink-0"
 							aria-hidden="true"
 						>
-							<span className="text-ink-900 font-display font-bold text-sm leading-none">
+							<span className="text-white font-bold text-sm leading-none">
 								{BRAND.name.charAt(0)}
 							</span>
 						</span>
-						<span className="font-display font-bold text-base text-ink-900 leading-tight hidden xs:block">
+						<span className="font-bold text-base text-ink-900 hidden xs:block">
 							{BRAND.name}
 						</span>
 					</Link>
 
-					{/* ── Desktop nav links ── */}
-					<ul className="hidden lg:flex items-center gap-1" role="list">
+					{/* ── Desktop links ── */}
+					<ul className="hidden lg:flex items-center gap-0.5" role="list">
 						{NAV_ITEMS.map((item) => (
 							<li key={item.href}>
 								<Link
 									href={item.href}
-									className="px-4 py-2 rounded-xl text-sm font-semibold text-ink-600
-                             hover:text-gold-700 hover:bg-gold-50
-                             transition-colors duration-150 focus-ring"
+									className="px-4 py-2 rounded-lg text-sm font-medium text-ink-600
+									           hover:text-blue-600 hover:bg-blue-50
+									           transition-colors duration-150 focus-ring"
 								>
 									{item.label}
 								</Link>
@@ -86,12 +85,11 @@ const Navbar = () => {
 						))}
 					</ul>
 
-					{/* ── Right: CTA + hamburger ── */}
+					{/* ── Right ── */}
 					<div className="flex items-center gap-2">
-						{/* CTA button */}
 						<Link
 							href="#contact"
-							className="btn-gold-sm"
+							className="btn-blue-sm"
 							aria-label="Hubungi Kami"
 						>
 							<svg
@@ -107,15 +105,14 @@ const Navbar = () => {
 							<span className="hidden md:inline">Hubungi Kami</span>
 						</Link>
 
-						{/* Mobile hamburger */}
 						<button
-							onClick={() => setIsMenuOpen((prev) => !prev)}
-							className="lg:hidden p-2 rounded-xl text-ink-700 hover:bg-cream-200 transition-colors focus-ring"
-							aria-expanded={isMenuOpen}
+							onClick={() => setMenuOpen((p) => !p)}
+							className="lg:hidden p-2 rounded-lg text-ink-600 hover:bg-slate-100 transition-colors focus-ring"
+							aria-expanded={menuOpen}
 							aria-controls="mobile-menu"
-							aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
+							aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
 						>
-							{isMenuOpen ? (
+							{menuOpen ? (
 								<svg
 									width="22"
 									height="22"
@@ -146,30 +143,30 @@ const Navbar = () => {
 					</div>
 				</nav>
 
-				{/* ── Mobile drawer ── */}
-				{isMenuOpen && (
+				{/* ── Mobile menu ── */}
+				{menuOpen && (
 					<div
 						id="mobile-menu"
-						className="lg:hidden border-t border-cream-400 py-4 pb-5"
+						className="lg:hidden border-t border-slate-100 py-3 pb-5 animate-fade-in"
 					>
 						<ul className="flex flex-col gap-1" role="list">
 							{NAV_ITEMS.map((item) => (
 								<li key={item.href}>
 									<Link
 										href={item.href}
-										onClick={closeMenu}
-										className="block px-4 py-3 rounded-xl text-base font-semibold text-ink-700
-                               hover:text-gold-700 hover:bg-gold-50 transition-colors focus-ring"
+										onClick={close}
+										className="block px-4 py-3 rounded-xl text-base font-medium text-ink-700
+										           hover:text-blue-600 hover:bg-blue-50 transition-colors focus-ring"
 									>
 										{item.label}
 									</Link>
 								</li>
 							))}
-							<li className="pt-3">
+							<li className="pt-2">
 								<Link
 									href="#contact"
-									onClick={closeMenu}
-									className="btn-gold w-full"
+									onClick={close}
+									className="btn-blue w-full"
 								>
 									Hubungi Kami
 								</Link>

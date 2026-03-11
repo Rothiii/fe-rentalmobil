@@ -1,3 +1,7 @@
+import AnimateIn from "./AnimateIn";
+import Link from "next/link";
+import { buildWhatsAppUrl } from "@/config/brand";
+
 const REASONS = [
 	{
 		icon: "⏰",
@@ -32,59 +36,66 @@ const REASONS = [
 ] as const;
 
 const WhyUs = () => {
+	const waMsg = "Halo, saya ingin mengetahui lebih lanjut tentang layanan Anda.";
 	return (
 		<section
 			id="kenapa-kami"
-			className="section-py relative overflow-hidden bg-dark-hero"
+			className="section-py bg-white"
 			aria-labelledby="whyus-heading"
 		>
-			{/* Gold glow decorators */}
-			<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gold-400/6 blur-3xl pointer-events-none" aria-hidden="true" />
-			<div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-gold-600/6 blur-3xl pointer-events-none" aria-hidden="true" />
+			<div className="container-main">
+				<div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16 items-start">
 
-			<div className="container-main relative">
-				{/* Header */}
-				<div className="text-center mb-14">
-					<p className="text-label text-gold-400 mb-2" aria-hidden="true">Mengapa Kami?</p>
-					<span className="block w-16 h-1 rounded-full bg-gold-stripe mx-auto mb-5" aria-hidden="true" />
-					<h2 id="whyus-heading" className="font-display font-bold text-white mb-5
-                         text-3xl sm:text-[2.5rem] leading-tight tracking-tight">
-						Standar Perjalanan<br className="hidden sm:block" /> yang Tidak Kami Kompromikan
-					</h2>
-					<p className="text-ink-400 text-lg max-w-xl mx-auto leading-relaxed">
-						Kepercayaan Anda adalah fondasi kami. Enam komitmen ini hadir di
-						setiap perjalanan — tanpa pengecualian.
-					</p>
-				</div>
-
-				{/* Cards grid */}
-				<div
-					className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-					role="list"
-					aria-label="Alasan memilih kami"
-				>
-					{REASONS.map((r) => (
-						<div
-							key={r.title}
-							role="listitem"
-							className="group rounded-3xl p-6 border border-white/8 bg-white/5
-                         hover:bg-white/10 hover:border-gold-400/30
-                         transition-all duration-300"
+					{/* Left: Sticky header */}
+					<AnimateIn animation="slide-left" className="lg:sticky lg:top-24">
+						<p className="section-label mb-2" aria-hidden="true">Mengapa Kami?</p>
+						<span className="blue-rule" aria-hidden="true" />
+						<h2 id="whyus-heading" className="text-headline mb-5">
+							Standar Perjalanan<br className="hidden sm:block" /> yang Tidak Kami Kompromikan
+						</h2>
+						<p className="text-body-lg mb-8">
+							Kepercayaan Anda adalah fondasi kami. Enam komitmen ini hadir di setiap perjalanan — tanpa pengecualian.
+						</p>
+						<a
+							href={buildWhatsAppUrl(waMsg)}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="btn-blue"
 						>
-							{/* Icon ring */}
-							<div
-								className="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/20
-                            flex items-center justify-center text-xl mb-5
-                            group-hover:bg-gold-400/25 transition-colors duration-300"
-								aria-hidden="true"
-							>
-								{r.icon}
-							</div>
+							Hubungi Kami
+						</a>
+					</AnimateIn>
 
-							<h3 className="text-white font-bold text-lg mb-2">{r.title}</h3>
-							<p className="text-ink-400 text-sm leading-relaxed">{r.desc}</p>
-						</div>
-					))}
+					{/* Right: 2-col grid of reason cards */}
+					<div
+						className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+						role="list"
+						aria-label="Alasan memilih kami"
+					>
+						{REASONS.map((r, i) => (
+							<AnimateIn
+								key={r.title}
+								animation="fade-up"
+								delay={i * 70}
+							>
+								<div
+									role="listitem"
+									className="group rounded-2xl p-5 border border-slate-100 bg-white shadow-card
+									           hover:shadow-card-hover hover:border-blue-100 transition-all duration-300"
+								>
+									<div
+										className="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-xl mb-4
+										           group-hover:bg-blue-200 transition-colors duration-300"
+										aria-hidden="true"
+									>
+										{r.icon}
+									</div>
+									<h3 className="text-ink-900 font-bold text-base mb-1.5">{r.title}</h3>
+									<p className="text-ink-500 text-sm leading-relaxed">{r.desc}</p>
+								</div>
+							</AnimateIn>
+						))}
+					</div>
 				</div>
 			</div>
 		</section>

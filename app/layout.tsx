@@ -113,7 +113,7 @@ export default function RootLayout({
 				<a
 					href="#beranda"
 					className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2
-                     btn-gold-sm z-[100]"
+                     btn-blue-sm z-[100]"
 				>
 					Langsung ke konten utama
 				</a>
