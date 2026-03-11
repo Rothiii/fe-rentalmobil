@@ -113,12 +113,6 @@ const Hero = () => {
 					</div>
 				</div>
 			</div>
-
-			{/* Bottom wave transition to cream section */}
-			<div
-				className="h-12 bg-gradient-to-b from-transparent to-cream-100"
-				aria-hidden="true"
-			/>
 		</section>
 	);
 };
