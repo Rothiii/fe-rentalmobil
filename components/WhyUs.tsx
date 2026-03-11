@@ -1,33 +1,33 @@
 const REASONS = [
 	{
-		icon: "🕐",
-		title: "Layanan 24 Jam",
-		desc: "Siap melayani kapan saja — siang maupun malam, hari kerja maupun akhir pekan.",
+		icon: "⏰",
+		title: "Siap 24 Jam Penuh",
+		desc: "Berangkat subuh atau tengah malam — kami tetap siap. Tidak ada jam operasional yang terbatas.",
 	},
 	{
-		icon: "💰",
-		title: "Harga Transparan",
-		desc: "Estimasi harga bisa dilihat sebelum pesan. Tidak ada biaya tersembunyi.",
+		icon: "💎",
+		title: "Harga Terbuka",
+		desc: "Lihat estimasi sebelum memesan. Tidak ada biaya kejutan di akhir perjalanan.",
 	},
 	{
-		icon: "🚗",
-		title: "Armada Terawat",
-		desc: "Kendaraan rutin diservis, AC dingin, bersih, dan layak jalan setiap saat.",
+		icon: "🚘",
+		title: "Armada Prima",
+		desc: "Kendaraan dirawat berkala, AC berfungsi optimal, kabin bersih dan nyaman selalu.",
 	},
 	{
-		icon: "👨‍✈️",
-		title: "Sopir Berpengalaman",
-		desc: "Sopir profesional, ramah, dan hafal jalur lokal di Kalimantan Timur.",
+		icon: "🧭",
+		title: "Pengemudi Andal",
+		desc: "Profesional, fasih rute lokal Kalimantan Timur, dan ramah kepada setiap penumpang.",
 	},
 	{
-		icon: "🛡️",
-		title: "Aman & Terpercaya",
-		desc: "Sudah dipercaya lebih dari 5.000 pelanggan dengan rekam jejak yang terbukti.",
+		icon: "🔒",
+		title: "Dipercaya Ribuan",
+		desc: "Rekam jejak lebih dari 5.000 perjalanan sukses membuktikan kepercayaan pelanggan kami.",
 	},
 	{
-		icon: "📱",
-		title: "Pesan Mudah",
-		desc: "Cukup chat WhatsApp. Tidak perlu unduh aplikasi atau buat akun apapun.",
+		icon: "📲",
+		title: "Cukup WhatsApp",
+		desc: "Tidak perlu aplikasi, tidak perlu buat akun. Satu pesan WhatsApp, semua beres.",
 	},
 ] as const;
 
@@ -35,27 +35,31 @@ const WhyUs = () => {
 	return (
 		<section
 			id="kenapa-kami"
-			className="section-py bg-neutral-900"
+			className="section-py relative overflow-hidden bg-dark-hero"
 			aria-labelledby="whyus-heading"
 		>
-			<div className="container-main">
+			{/* Gold glow decorators */}
+			<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gold-400/6 blur-3xl pointer-events-none" aria-hidden="true" />
+			<div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-gold-600/6 blur-3xl pointer-events-none" aria-hidden="true" />
+
+			<div className="container-main relative">
 				{/* Header */}
-				<div className="text-center mb-12">
-					<p className="text-label text-primary-400 mb-3" aria-hidden="true">
-						Mengapa Kami?
-					</p>
-					<h2 id="whyus-heading" className="text-headline text-white mb-4">
-						Alasan Ribuan Pelanggan Percaya Kami
+				<div className="text-center mb-14">
+					<p className="text-label text-gold-400 mb-2" aria-hidden="true">Mengapa Kami?</p>
+					<span className="block w-16 h-1 rounded-full bg-gold-stripe mx-auto mb-5" aria-hidden="true" />
+					<h2 id="whyus-heading" className="font-display font-bold text-white mb-5
+                         text-3xl sm:text-[2.5rem] leading-tight tracking-tight">
+						Standar Perjalanan<br className="hidden sm:block" /> yang Tidak Kami Kompromikan
 					</h2>
-					<p className="text-body-lg text-neutral-400 max-w-2xl mx-auto">
-						Kami bukan sekadar transportasi. Kami hadir untuk memastikan setiap
-						perjalanan Anda selamat, nyaman, dan tepat waktu.
+					<p className="text-ink-400 text-lg max-w-xl mx-auto leading-relaxed">
+						Kepercayaan Anda adalah fondasi kami. Enam komitmen ini hadir di
+						setiap perjalanan — tanpa pengecualian.
 					</p>
 				</div>
 
-				{/* Reason cards */}
+				{/* Cards grid */}
 				<div
-					className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5"
+					className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
 					role="list"
 					aria-label="Alasan memilih kami"
 				>
@@ -63,22 +67,22 @@ const WhyUs = () => {
 						<div
 							key={r.title}
 							role="listitem"
-							className="bg-neutral-800 rounded-2xl p-6 border border-neutral-700"
+							className="group rounded-3xl p-6 border border-white/8 bg-white/5
+                         hover:bg-white/10 hover:border-gold-400/30
+                         transition-all duration-300"
 						>
-							{/* Icon */}
+							{/* Icon ring */}
 							<div
-								className="w-12 h-12 rounded-xl bg-neutral-700 flex items-center justify-center text-xl mb-4"
+								className="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/20
+                            flex items-center justify-center text-xl mb-5
+                            group-hover:bg-gold-400/25 transition-colors duration-300"
 								aria-hidden="true"
 							>
 								{r.icon}
 							</div>
 
-							{/* Text — white on neutral-800: 14:1 ✅ */}
 							<h3 className="text-white font-bold text-lg mb-2">{r.title}</h3>
-							{/* neutral-400 on neutral-800: ~6:1 ✅ */}
-							<p className="text-neutral-400 text-sm leading-relaxed">
-								{r.desc}
-							</p>
+							<p className="text-ink-400 text-sm leading-relaxed">{r.desc}</p>
 						</div>
 					))}
 				</div>

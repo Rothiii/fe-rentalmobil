@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { BRAND } from "@/config/brand";
 
@@ -16,14 +15,12 @@ const Navbar = () => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
 
-	// Add shadow when page is scrolled
 	useEffect(() => {
 		const onScroll = () => setIsScrolled(window.scrollY > 8);
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
-	// Close menu on resize to desktop
 	useEffect(() => {
 		const onResize = () => {
 			if (window.innerWidth >= 1024) setIsMenuOpen(false);
@@ -36,44 +33,51 @@ const Navbar = () => {
 
 	return (
 		<header
-			className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-200 ${
-				isScrolled ? "shadow-navbar" : "border-b border-neutral-100"
+			className={`fixed top-0 inset-x-0 z-50 bg-white transition-all duration-300 ${
+				isScrolled
+					? "shadow-navbar border-b border-cream-400"
+					: "border-b border-transparent"
 			}`}
 			role="banner"
 		>
+			{/* Gold top stripe */}
+			<div className="stripe-gold" aria-hidden="true" />
+
 			<div className="container-main">
 				<nav
-					className="flex items-center justify-between h-[72px]"
+					className="flex items-center justify-between h-[68px]"
 					role="navigation"
 					aria-label="Navigasi utama"
 				>
-					{/* ── Logo ── */}
+					{/* ── Brand ── */}
 					<Link
 						href="#beranda"
 						onClick={closeMenu}
-						className="flex items-center gap-3 focus-ring"
+						className="flex items-center gap-2.5 focus-ring"
 						aria-label={`${BRAND.name} — Kembali ke beranda`}
 					>
-						<Image
-							src={BRAND.logo}
-							alt=""
-							width={36}
-							height={36}
+						{/* Gold diamond mark */}
+						<span
+							className="w-8 h-8 rounded-lg bg-gold-400 flex items-center justify-center shadow-xs shrink-0"
 							aria-hidden="true"
-						/>
-						<span className="font-bold text-lg text-neutral-900 leading-tight">
+						>
+							<span className="text-ink-900 font-display font-bold text-sm leading-none">
+								{BRAND.name.charAt(0)}
+							</span>
+						</span>
+						<span className="font-display font-bold text-base text-ink-900 leading-tight hidden xs:block">
 							{BRAND.name}
 						</span>
 					</Link>
 
-					{/* ── Desktop Nav links ── */}
+					{/* ── Desktop nav links ── */}
 					<ul className="hidden lg:flex items-center gap-1" role="list">
 						{NAV_ITEMS.map((item) => (
 							<li key={item.href}>
 								<Link
 									href={item.href}
-									className="px-4 py-2 rounded-xl text-sm font-semibold text-neutral-600
-                             hover:text-primary-800 hover:bg-primary-50
+									className="px-4 py-2 rounded-xl text-sm font-semibold text-ink-600
+                             hover:text-gold-700 hover:bg-gold-50
                              transition-colors duration-150 focus-ring"
 								>
 									{item.label}
@@ -82,17 +86,17 @@ const Navbar = () => {
 						))}
 					</ul>
 
-					{/* ── Desktop CTA + Mobile hamburger ── */}
+					{/* ── Right: CTA + hamburger ── */}
 					<div className="flex items-center gap-2">
-						{/* CTA: icon-only on mobile, icon+text on desktop */}
+						{/* CTA button */}
 						<Link
 							href="#contact"
-							className="btn-primary-sm"
+							className="btn-gold-sm"
 							aria-label="Hubungi Kami"
 						>
 							<svg
-								width="18"
-								height="18"
+								width="15"
+								height="15"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -102,10 +106,11 @@ const Navbar = () => {
 							</svg>
 							<span className="hidden md:inline">Hubungi Kami</span>
 						</Link>
+
+						{/* Mobile hamburger */}
 						<button
 							onClick={() => setIsMenuOpen((prev) => !prev)}
-							className="lg:hidden p-2 rounded-xl text-neutral-700 hover:bg-neutral-100
-                         transition-colors focus-ring"
+							className="lg:hidden p-2 rounded-xl text-ink-700 hover:bg-cream-200 transition-colors focus-ring"
 							aria-expanded={isMenuOpen}
 							aria-controls="mobile-menu"
 							aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
@@ -145,7 +150,7 @@ const Navbar = () => {
 				{isMenuOpen && (
 					<div
 						id="mobile-menu"
-						className="lg:hidden border-t border-neutral-100 py-4 pb-5"
+						className="lg:hidden border-t border-cream-400 py-4 pb-5"
 					>
 						<ul className="flex flex-col gap-1" role="list">
 							{NAV_ITEMS.map((item) => (
@@ -153,8 +158,8 @@ const Navbar = () => {
 									<Link
 										href={item.href}
 										onClick={closeMenu}
-										className="block px-4 py-3 rounded-xl text-base font-semibold text-neutral-700
-                               hover:text-primary-800 hover:bg-primary-50 transition-colors focus-ring"
+										className="block px-4 py-3 rounded-xl text-base font-semibold text-ink-700
+                               hover:text-gold-700 hover:bg-gold-50 transition-colors focus-ring"
 									>
 										{item.label}
 									</Link>
@@ -164,9 +169,8 @@ const Navbar = () => {
 								<Link
 									href="#contact"
 									onClick={closeMenu}
-									className="btn-primary w-full"
+									className="btn-gold w-full"
 								>
-									<span aria-hidden="true">💬</span>
 									Hubungi Kami
 								</Link>
 							</li>

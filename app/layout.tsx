@@ -98,6 +98,12 @@ export default function RootLayout({
 	return (
 		<html lang="id">
 			<head>
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link
+					rel="preconnect"
+					href="https://fonts.gstatic.com"
+					crossOrigin="anonymous"
+				/>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -107,7 +113,7 @@ export default function RootLayout({
 				<a
 					href="#beranda"
 					className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2
-                     btn-primary-sm z-[100]"
+                     btn-gold-sm z-[100]"
 				>
 					Langsung ke konten utama
 				</a>

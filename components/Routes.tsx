@@ -17,8 +17,8 @@ const Routes = () => {
 	function handleBook(type: "travel" | "carter") {
 		const msg =
 			type === "carter"
-				? `Halo, saya ingin pesan *Carter* dari *${from}* ke *${to}*. Mohon info ketersediaan dan harga.`
-				: `Halo, saya ingin pesan *Travel Reguler* dari *${from}* ke *${to}*. Mohon info kursi tersedia.`;
+				? `Halo, saya ingin memesan *Carter* dari *${from}* ke *${to}*. Mohon info ketersediaan dan harganya.`
+				: `Halo, saya ingin memesan *Travel Reguler* dari *${from}* ke *${to}*. Mohon info ketersediaan kursi.`;
 		window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
 	}
 
@@ -30,35 +30,37 @@ const Routes = () => {
 		>
 			<div className="container-main">
 				{/* Section header */}
-				<div className="text-center mb-12">
+				<div className="text-center mb-14">
 					<p className="section-label" aria-hidden="true">
-						Cek Rute
+						Kalkulator Rute
 					</p>
-					<h2 id="routes-heading" className="text-headline mb-4">
-						Estimasi Jarak, Waktu &amp; Harga
+					<span className="gold-rule" aria-hidden="true" />
+					<h2 id="routes-heading" className="text-headline mb-5">
+						Tahu Biaya Perjalanan
+						<br className="hidden sm:block" /> Sebelum Berangkat
 					</h2>
-					<p className="text-body-lg max-w-2xl mx-auto">
-						Pilih kota keberangkatan dan tujuan untuk mendapatkan estimasi
-						perjalanan dan biaya secara langsung.
+					<p className="text-body-lg max-w-xl mx-auto">
+						Pilih kota asal dan tujuan — estimasi jarak, waktu, dan harga muncul
+						seketika.
 					</p>
 				</div>
 
-				{/* ── Interactive Calculator ── */}
+				{/* ── Calculator Card ── */}
 				<div
 					id="route-calculator"
-					className="max-w-[560px] mx-auto card p-6 sm:p-8"
+					className="max-w-[580px] mx-auto bg-white rounded-3xl border border-cream-400 shadow-xl p-6 sm:p-10"
 					style={{ scrollMarginTop: "100px" }}
 				>
-					<h3 className="text-title mb-5 text-neutral-900">
-						Hitung Estimasi Perjalanan
+					<h3 className="font-display font-bold text-xl text-ink-900 mb-6">
+						Hitung Estimasi
 					</h3>
 
-					{/* City selectors */}
-					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+					{/* Selectors */}
+					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 						<div>
 							<label
 								htmlFor={fromId}
-								className="block text-sm font-semibold text-neutral-700 mb-1.5"
+								className="block text-sm font-semibold text-ink-700 mb-1.5"
 							>
 								Kota Asal
 							</label>
@@ -77,11 +79,10 @@ const Routes = () => {
 								))}
 							</select>
 						</div>
-
 						<div>
 							<label
 								htmlFor={toId}
-								className="block text-sm font-semibold text-neutral-700 mb-1.5"
+								className="block text-sm font-semibold text-ink-700 mb-1.5"
 							>
 								Kota Tujuan
 							</label>
@@ -105,11 +106,11 @@ const Routes = () => {
 					{/* Rute tidak tersedia */}
 					{showNoRoute && (
 						<div
-							className="card-flat p-5 text-center"
+							className="rounded-2xl border border-cream-400 bg-cream-100 p-5 text-center"
 							role="alert"
 							aria-live="polite"
 						>
-							<p className="text-sm text-neutral-600 mb-3">
+							<p className="text-sm text-ink-600 mb-4">
 								Rute{" "}
 								<strong>
 									{from} → {to}
@@ -123,7 +124,7 @@ const Routes = () => {
 								)}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="btn-primary-sm mx-auto"
+								className="btn-gold-sm mx-auto"
 							>
 								Tanya via WhatsApp
 							</a>
@@ -133,64 +134,66 @@ const Routes = () => {
 					{/* Hasil rute */}
 					{route && (
 						<div aria-live="polite" aria-label="Detail estimasi rute">
-							{/* Route label */}
-							<div className="flex items-center justify-center gap-3 mb-5">
-								<span className="font-bold text-neutral-900 text-lg">
-									{from}
-								</span>
+							{/* Route arrow */}
+							<div className="flex items-center justify-center gap-3 mb-6 px-4 py-3 rounded-2xl bg-gold-50 border border-gold-200">
+								<span className="font-bold text-ink-900 text-base">{from}</span>
 								<svg
 									width="20"
 									height="20"
 									viewBox="0 0 24 24"
 									fill="none"
-									stroke="#15803D"
+									stroke="#9A6F00"
 									strokeWidth="2.5"
 									strokeLinecap="round"
 									aria-hidden="true"
 								>
 									<path d="M5 12h14M12 5l7 7-7 7" />
 								</svg>
-								<span className="font-bold text-neutral-900 text-lg">{to}</span>
+								<span className="font-bold text-ink-900 text-base">{to}</span>
 							</div>
 
 							{/* Distance & Duration */}
 							<div className="grid grid-cols-2 gap-3 mb-4">
-								<div className="bg-neutral-50 rounded-xl p-3 sm:p-4 text-center border border-neutral-100">
-									<p className="text-caption mb-1">Jarak</p>
-									<p className="text-xl sm:text-2xl font-bold text-neutral-900">
+								<div className="rounded-2xl p-4 text-center bg-cream-100 border border-cream-400">
+									<p className="text-xs font-semibold text-ink-400 uppercase tracking-wide mb-1">
+										Jarak
+									</p>
+									<p className="text-xl sm:text-2xl font-bold text-ink-900">
 										{route.distanceKm}{" "}
-										<span className="text-sm sm:text-base font-semibold text-neutral-500">
+										<span className="text-sm font-semibold text-ink-400">
 											km
 										</span>
 									</p>
 								</div>
-								<div className="bg-neutral-50 rounded-xl p-3 sm:p-4 text-center border border-neutral-100">
-									<p className="text-caption mb-1">Estimasi Waktu</p>
-									<p className="text-base sm:text-lg font-bold text-neutral-900">
+								<div className="rounded-2xl p-4 text-center bg-cream-100 border border-cream-400">
+									<p className="text-xs font-semibold text-ink-400 uppercase tracking-wide mb-1">
+										Estimasi
+									</p>
+									<p className="text-base sm:text-xl font-bold text-ink-900">
 										{formatDuration(route.durationMin)}
 									</p>
 								</div>
 							</div>
 
-							{/* Price options */}
-							<div className="grid grid-cols-2 gap-3 mb-5">
-								<div className="rounded-xl p-3 sm:p-4 text-center bg-primary-50 border border-primary-200">
-									<p className="text-xs font-bold text-primary-700 uppercase tracking-tight mb-1">
+							{/* Prices */}
+							<div className="grid grid-cols-2 gap-3 mb-6">
+								<div className="rounded-2xl p-3 sm:p-4 text-center bg-gold-50 border border-gold-200">
+									<p className="text-xs font-bold text-gold-700 uppercase tracking-tight mb-1">
 										Per Kursi
 									</p>
-									<p className="text-base sm:text-xl font-bold text-primary-800 break-all">
+									<p className="text-base sm:text-xl font-bold text-gold-800 break-all">
 										{formatPrice(route.pricePerSeat)}
 									</p>
-									<p className="text-xs text-primary-600 mt-0.5">per orang</p>
+									<p className="text-xs text-ink-400 mt-0.5">per orang</p>
 								</div>
-								<div className="rounded-xl p-3 sm:p-4 text-center bg-neutral-50 border border-neutral-200">
-									<p className="text-xs font-bold text-neutral-600 uppercase tracking-tight mb-1">
+								<div className="rounded-2xl p-3 sm:p-4 text-center bg-cream-100 border border-cream-400">
+									<p className="text-xs font-bold text-ink-600 uppercase tracking-tight mb-1">
 										Carter
 									</p>
-									<p className="text-base sm:text-xl font-bold text-neutral-900 break-all">
+									<p className="text-base sm:text-xl font-bold text-ink-900 break-all">
 										{formatPrice(route.pricePerCar)}
 									</p>
-									<p className="text-xs text-neutral-500 mt-0.5">per mobil</p>
+									<p className="text-xs text-ink-400 mt-0.5">per mobil</p>
 								</div>
 							</div>
 
@@ -198,21 +201,21 @@ const Routes = () => {
 							<div className="grid grid-cols-2 gap-3">
 								<button
 									onClick={() => handleBook("travel")}
-									className="btn-secondary"
+									className="btn-outline"
 									aria-label={`Pesan kursi travel dari ${from} ke ${to}`}
 								>
 									Pesan Kursi
 								</button>
 								<button
 									onClick={() => handleBook("carter")}
-									className="btn-primary"
+									className="btn-gold"
 									aria-label={`Pesan carter dari ${from} ke ${to}`}
 								>
 									Pesan Carter
 								</button>
 							</div>
 
-							<p className="text-center text-xs text-neutral-400 mt-3">
+							<p className="text-center text-xs text-ink-400 mt-4">
 								* Estimasi. Harga final dikonfirmasi via WhatsApp.
 							</p>
 						</div>
@@ -220,7 +223,7 @@ const Routes = () => {
 
 					{/* Idle state */}
 					{!from && !to && (
-						<p className="text-center text-caption text-neutral-400 py-2">
+						<p className="text-center text-sm text-ink-400 py-2">
 							Silakan pilih kota asal dan tujuan di atas.
 						</p>
 					)}
